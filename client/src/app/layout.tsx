@@ -13,7 +13,7 @@ const SITE_URL =
 const TITLE = 'Learn With Sarthak — AI teachers in English, Hinglish & Hindi';
 const DESCRIPTION =
   'AI teachers that explain every concept with everyday examples — in English, Hinglish or Hindi. Short quizzes, smart reminders and progress you can see.';
-const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Learn With Sarthak — EdTech Platform' };
+const OG_IMAGE = { url: 'C:\Users\shakt\Downloads\learn-with-sarthak\learn-with-sarthak\client\public\images\og-image.png', width: 1200, height: 630, alt: 'Learn With Sarthak — EdTech Platform' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
