@@ -4,13 +4,32 @@ import { AppProvider } from '@/context/AppProvider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+// Public site URL for link previews. On Vercel it is picked up automatically from the
+// production domain; set NEXT_PUBLIC_SITE_URL to override it (e.g. a custom domain).
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+
+const TITLE = 'Learn With Sarthak — AI teachers in English, Hinglish & Hindi';
+const DESCRIPTION =
+  'AI teachers that explain every concept with everyday examples — in English, Hinglish or Hindi. Short quizzes, smart reminders and progress you can see.';
+const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Learn With Sarthak — EdTech Platform' };
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: { default: 'Learn With Sarthak — AI teachers in English, Hinglish & Hindi', template: '%s · Learn With Sarthak' },
-  description:
-    'AI teachers that explain every concept with everyday examples — in English, Hinglish or Hindi. Short quizzes, smart reminders and progress you can see. From Nursery to UPSC, Coding to Sales.',
-  icons: { icon: '/images/logo-mark.png' },
-  openGraph: { title: 'Learn With Sarthak', description: 'Learn in the language you think in.', images: ['/images/logo-full.png'] },
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: '%s · Learn With Sarthak' },
+  description: DESCRIPTION,
+  icons: { icon: '/images/logo-mark.png', apple: '/images/logo-mark.png' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Learn With Sarthak',
+    url: '/',
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: 'en_IN',
+    images: [OG_IMAGE],
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = { themeColor: '#FBF8F3', width: 'device-width', initialScale: 1 };
